@@ -1,4 +1,4 @@
-### [Developer SOP]
+[Developer SOP]
 
 This page describes how to add github issue forms into the repo.
 
