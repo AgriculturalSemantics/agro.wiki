@@ -135,11 +135,59 @@ Requirements:
 
 ### 3.4.1 Biomappings
 
-In order to build the mappings, a tool called [Biomappings](https://github.com/biopragmatics/biomappings) was used to identify mappings between AgrO and AGROVOC. See branch [add-agrovoc-mappings](https://github.com/biopragmatics/biomappings/tree/add-agrovoc-mappings)/scripts/generate_agrovoc_mappings.py to predict new mappings into Biomapping's curation pipeline. 
+In order to build the mappings, a tool called [Biomappings](https://github.com/biopragmatics/biomappings) was used to identify mappings between AgrO and AGROVOC. See branch [add-agrovoc-mappings](https://github.com/biopragmatics/biomappings/tree/add-agrovoc-mappings)/scripts/generate_agrovoc_mappings.py to predict new mappings into Biomapping's curation pipeline.
 
 The main tool, Biomappings, loads a local server hub with mapping predictions, which were predicted using a script like `generate_agrovoc_mappings.py` into the [src/biomappings/resources/predictions.tsv](https://github.com/biopragmatics/biomappings/blob/add-agrovoc-mappings/src/biomappings/resources/predictions.tsv) file. The local server functionality allows the curator to label 'accept', 'incorrect' or 'unsure' each mapping. Often, the rdfs:labels within the mapping will be the highest contributer the scoring that's included per mappings, so such matches would be easy to accept. Other terms which do not match labels, but still have been predicted to be potential mappings may be the result of synonym matches or other algorithm-based match, and will require a curator's function to determine. There are additional distinctions within Biomappings, such as choosing 'Exact' equivalencies between mappings, or which scoring algorithm to use. However, as a developing tool within our field, precise modifications will require time and documentation.
 
-Note that the following python packages may be needed to install successfully:
+#### Installation
 
-* [pyobo](https://github.com/pyobo/pyobo)
-* [pystow](https://github.com/cthoyt/pystow)
+On Ubuntu 18.04+ [on fresh server]:
+
+``` sh
+py_36 () {
+  cur_path=ls
+  cd /usr/bin
+  sudo unlink python
+  sudo ln -s /usr/bin/python3.6 python
+  python --version
+  cd cur_path
+}
+```
+
+On Ubuntu 20.04+:
+
+```sh
+sudo apt update
+sudo apt install python-is-python3
+```
+
+Run on Linux:
+
+``` sh
+git clone https://github.com/biopragmatics/biomappings
+cd biomappings
+git checkout add-agrovoc-mappings
+# py_36
+sudo apt update
+sudo apt install python3-pip
+sudo pip install --upgrade setuptools pystow bioregistry pyobo gilda indra rdflib
+sudo pip install -e .[web]
+biomappings web
+```
+
+Run on Windows:
+
+```cmd
+git clone https://github.com/biopragmatics/biomappings
+cd biomappings
+git checkout add-agrovoc-mappings
+pip install --upgrade setuptools pystow bioregistry pyobo gilda indra rdflib
+pip install -e .[web]
+biomappings web
+```
+
+#### Generate AgrO-AGROVOC predictions
+
+``` sh
+sudo python ./scripts/generate_agrovoc_mappings.py
+```
